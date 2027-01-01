@@ -1,0 +1,12 @@
+const menuToggle=document.getElementById('menuToggle');
+const mobilePanel=document.getElementById('mobilePanel');
+const searchToggle=document.getElementById('searchToggle');
+const searchPanel=document.getElementById('searchPanel');
+menuToggle.addEventListener('click',()=>{const open=mobilePanel.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));searchPanel.classList.remove('open');});
+searchToggle.addEventListener('click',()=>{searchPanel.classList.toggle('open');mobilePanel.classList.remove('open');if(searchPanel.classList.contains('open'))document.getElementById('searchInput').focus();});
+mobilePanel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobilePanel.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}));
+searchPanel.addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim();if(q)window.open('https://www.whitehouse.gov/?s='+encodeURIComponent(q),'_blank','noopener');});
+const heroSlides=[{title:'AMERICA’S<br><em>GOLDEN AGE</em>',copy:'Explore the latest news, priorities, and work of the President of the United States.'},{title:'THE WORK OF<br><em>THE PEOPLE</em>',copy:'Discover the policies, announcements, and initiatives shaping the nation.'},{title:'A NATION OF<br><em>POSSIBILITY</em>',copy:'Learn about the Administration and its vision for America’s future.'},{title:'THE WHITE<br><em>HOUSE</em>',copy:'Explore the history, people, and work of the Executive Office.'}];
+let activeSlide=0;
+document.getElementById('heroNext').addEventListener('click',()=>{activeSlide=(activeSlide+1)%heroSlides.length;const slide=heroSlides[activeSlide];document.querySelector('.hero h1').innerHTML=slide.title;document.querySelector('.hero-copy').textContent=slide.copy;document.querySelector('.hero-pagination .current').textContent=String(activeSlide+1).padStart(2,'0');document.querySelector('.hero-pagination>span:last-of-type').textContent='04';});
+document.getElementById('newsletter').addEventListener('submit',e=>{e.preventDefault();document.getElementById('newsletterMessage').textContent='Thanks — this demo form does not submit or store your email.';e.currentTarget.reset();});
