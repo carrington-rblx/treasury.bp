@@ -27,3 +27,9 @@
 .quick-links{position:relative}
 @media(max-width:900px){.site-header{padding:0 3%}.header-top{height:78px}.main-nav{gap:clamp(10px,2vw,22px)}.main-nav a{font-size:9px;letter-spacing:.1em}.brand{top:10px}.brand-name{font-size:13px}.anniversary-mark{width:108px;height:40px}}
 @media(max-width:600px){.site-header{padding:0 5%}.header-top{height:76px}.brand{top:8px;width:130px}.brand-name{font-size:11px}.anniversary-mark{width:88px;height:34px}.menu-toggle{gap:8px}.menu-toggle i{width:21px;height:2px}.menu-toggle span,.search-toggle span{font-size:0}.search-toggle svg{width:22px;height:22px}.main-nav{display:none}.mobile-panel.open{top:76px}.search-panel.open{top:76px}.hero{min-height:540px}.hero-image{background-position:54% center}}
+
+/* Logo-only header sizing */
+.brand{height:82px;width:190px;display:flex;align-items:center;justify-content:center;top:4px;gap:0}
+.brand .anniversary-mark{display:block;width:164px;height:auto;max-height:72px;object-fit:contain;flex:0 0 auto}
+@media(max-width:900px){.brand{height:72px;width:150px;top:3px}.brand .anniversary-mark{width:132px;max-height:62px}}
+@media(max-width:600px){.brand{height:68px;width:124px;top:2px}.brand .anniversary-mark{width:112px;max-height:58px}}
