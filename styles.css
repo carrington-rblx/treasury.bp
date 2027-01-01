@@ -39,3 +39,10 @@
 .brand .treasury-seal{display:block;width:78px;height:78px;max-height:none;object-fit:contain;flex:0 0 auto;border-radius:50%;background:#fff}
 @media(max-width:900px){.brand{height:76px;width:100px;top:0}.brand .treasury-seal{width:68px;height:68px}}
 @media(max-width:600px){.brand{height:70px;width:82px;top:0}.brand .treasury-seal{width:60px;height:60px}}
+
+/* Restore the supplied Treasury artwork; crop away the unrelated building and lettering */
+.brand{width:110px;height:88px;top:0}
+.brand .treasury-seal{width:164px;height:98px;max-height:none;object-fit:contain;border-radius:0;background:transparent;clip-path:circle(34% at 77% 45%);flex:0 0 auto}
+.hero-image{background-image:url("./d1aa2704-1f10-43d8-bf51-ed7e5a919cc2.png");background-size:cover;background-position:center center;background-repeat:no-repeat}
+@media(max-width:900px){.brand{width:96px;height:76px}.brand .treasury-seal{width:144px;height:86px;clip-path:circle(34% at 77% 45%)}}
+@media(max-width:600px){.brand{width:82px;height:70px}.brand .treasury-seal{width:126px;height:76px;clip-path:circle(34% at 77% 45%)}}
